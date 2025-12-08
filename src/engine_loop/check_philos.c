@@ -1,30 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_death.c                                      :+:      :+:    :+:   */
+/*   check_philos.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 21:33:02 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/07 22:21:58 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 10:01:22 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
 
 /*
-	Function to check if a philo died. If so, we print the message and return
+	Function to check if a philo died. If so, we print the message
 */
 
-int	check_death(t_dinning_info *data, t_philo *philo)
+void	check_philo_death(t_dinning_info *data, t_philo *philo)
 {
+	pthread_mutex_lock(&data->print_death);
 	u_int64_t	now;
 
-	now = get_time_ms();
+	now = philo_time();
 	if (now - philo->last_meal_time > data->time_to_die)
 	{
 		printf("%llu %d died\n", now, philo->id);
-		return (TRUE);
+		data->philo_is_dead = TRUE;
 	}
-	return (FALSE);
+	pthread_mutex_unlock(&data->print_death);
+}
+
+/*
+	Fucntion to check if the status is dead
+*/
+
+int	check_philos_status(t_dinning_info *data)
+{
+	if (data->philo_is_dead)
+		return (DEAD);
+	return (SUCCESS);
 }

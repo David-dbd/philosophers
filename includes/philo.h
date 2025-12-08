@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/07 22:26:19 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 10:04:30 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,13 @@
 /*                              LIBRARIES                                     */
 /* ************************************************************************** */
 
-#include <unistd.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <pthread.h>
-#include <string.h>
-#include <stdbool.h>
+# include <unistd.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <pthread.h>
+# include <string.h>
+# include <stdbool.h>
+# include <sys/time.h>
 
 /* ************************************************************************** */
 /*                              MACROS                                        */
@@ -40,17 +41,11 @@
 # define TRUE								1
 # define FALSE								0
 # define DEAD								1
-# define LOCKED								1
-# define UNLOCKED							0
+# define EAT								1
+# define SLEEP								2
+# define THINK								3
 # define ACTIVE								1
 # define NOT_ACTIVE							0
-
-//MESSAGE LOG
-# define FORK_LOG	"%d %s has taken a fork\n"
-# define EAT_LOG	"%d %s is eating\n"
-# define SLEEP_LOG	"%d %s is sleeping\n"
-# define THINK_LOG	"%d %s is thinking\n"
-# define DEAD_LOG	"%d %s died\n"
 
 /* ************************************************************************** */
 /*                              STRUCS                                        */
@@ -76,6 +71,8 @@ typedef struct s_dinning_info
 	u_int64_t		time_to_sleep;
 	u_int64_t		time_to_die;
 	pthread_mutex_t	*forks;
+	pthread_mutex_t	print_death;
+	pthread_mutex_t	print_activity;
 	pthread_t		*threads;
 }	t_dinning_info;
 
@@ -83,18 +80,20 @@ typedef struct s_dinning_info
 /*                              FUNCTIONS                                     */
 /* ************************************************************************** */
 
-void	clean_program(t_dinning_info *data);
-int		finite_routine(t_dinning_info *data);
-int		infinite_routine(t_dinning_info *data);
-int		choose_routine_type(t_dinning_info *data);
-int		philos_eat(t_dinning_info *data, t_philo *philo);
-int		check_death(t_dinning_info *data, t_philo *philo);
-int		philos_sleep(t_dinning_info *data, t_philo *philo);
-int		init_data(t_dinning_info *data, int argc, char **argv);
+u_int64_t	philo_time(void);
+void		*finite_routine(void *arg);
+void		*infinite_routine(void *arg);
+void		clean_program(t_dinning_info *data);
+int			choose_routine_type(t_dinning_info *data);
+int			check_philos_status(t_dinning_info *data);
+int			philos_eat(t_dinning_info *data, t_philo *philo);
+int			philos_sleep(t_dinning_info *data, t_philo *philo);
+int			init_data(t_dinning_info *data, int argc, char **argv);
+void		check_philo_death(t_dinning_info *data, t_philo *philo);
 
 //libft
-int		ft_isdigit(int c);
-int		is_not_numerical(const char *str);
-void	*ft_calloc(size_t num, size_t size);
+int			ft_isdigit(int c);
+int			is_not_numerical(const char *str);
+void		*ft_calloc(size_t num, size_t size);
 
 #endif

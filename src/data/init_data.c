@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/07 22:26:35 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 09:00:03 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	create_philos(t_dinning_info *data)
 	them all with pthread_mutex_init
 */
 
-static int	create_forks(t_dinning_info *data)
+static int	create_forks_and_print(t_dinning_info *data)
 {
 	int	i;
 
@@ -55,8 +55,17 @@ static int	create_forks(t_dinning_info *data)
 	}
 	while (i < data->n_philos)
 	{
-		pthread_mutex_init(&data->forks[i], NULL);
+		if (pthread_mutex_init(&data->forks[i], NULL))
+		{
+			clean_program(data);
+			return (ERROR);
+		}
 		i++;
+	}
+	if (pthread_mutex_init(&data->print_death, NULL)) //mutex para el print
+	{
+		clean_program(data);
+		return (ERROR);
 	}
 	return (0);
 }
@@ -119,7 +128,7 @@ int	init_data(t_dinning_info *data, int argc, char **argv)
 	data->n_philos = ft_atoi(argv[1]); 
 	if (create_philos(data) == ERROR)
 		return (ERROR);
-	if (create_forks(data) == ERROR)
+	if (create_forks_and_print(data) == ERROR)
 		return (ERROR);
 	if (create_threads(data) == ERROR)
 		return (ERROR);

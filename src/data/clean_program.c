@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:37:48 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/06 21:00:44 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 10:01:57 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ static void	clean_forks(t_dinning_info *data)
 		i++;
 	}
 	free (data->forks);
+	if (&data->print_death)
+		pthread_mutex_destroy(&data->print_death);
 }
 
 void	clean_program(t_dinning_info *data)
