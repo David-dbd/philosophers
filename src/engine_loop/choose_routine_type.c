@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/07 22:12:55 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 18:59:17 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ static int	finite(t_dinning_info *data)
 	int	i;
 
 	i = 0;
+	//printf("%d\n", data->n_philos);
 	while (i < data->n_philos)
 	{
 		if (pthread_create(&data->threads[i], NULL, finite_routine,
@@ -25,6 +26,7 @@ static int	finite(t_dinning_info *data)
 			clean_program(data);
 			return (ERROR);
 		}
+		//printf("1.1.1\n");
 		i++;
 	}
 	return (SUCCESS);
@@ -65,6 +67,22 @@ static int	wait_threads(t_dinning_info *data)
 	return (SUCCESS);
 }
 
+static int	check_all_philos_death(t_dinning_info *data)
+{
+	int	i;
+
+	i = 0;
+	while (i < data->n_philos)
+	{
+        // 1. Comprobar la Muerte del Filósofo 'i'
+		check_philo_death(data, &data->philos[i]); 
+		if (data->philo_is_dead == TRUE)
+			return (DEAD);
+		i++;
+	}
+	return (SUCCESS);
+}
+
 /*
 	Se verifica si la rutina es infinita o si es finita. En cada caso se
 	usa pthread_create(); para asignar los threads creados en init_data a la
@@ -75,13 +93,25 @@ int	choose_routine_type(t_dinning_info *data)
 {
 	if (data->meals_arg == ACTIVE)
 	{
+		//printf("1.1\n");
 		if (finite(data) == ERROR)
 			return (ERROR);
 	}
 	else if (data->meals_arg == NOT_ACTIVE)
 	{	
+		//printf("1.2\n");
 		if (infinite(data) == ERROR)
 			return (ERROR);
+	}
+	data->start_time = get_current_time_ms();
+	data->start = TRUE;
+	//check_all_philos_death(data);
+	//usleep(100);
+	while (data->philo_is_dead == FALSE)
+	{
+		if (check_all_philos_death(data) == DEAD)
+			break ;
+		usleep(100); // Pausa para evitar que el CPU se sature
 	}
 	if (wait_threads(data) == ERROR)//bloquea el hilo principal para que espere a que los threads terminen su tarea
 		return (ERROR);

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 10:04:30 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 18:41:45 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 
 //VALUES
 # define MAX_PHILOS							200
-# define MIN_PHILOS							1
+# define MIN_PHILOS							2
 
 //RETURNS
 # define ERROR								-1
@@ -51,6 +51,8 @@
 /*                              STRUCS                                        */
 /* ************************************************************************** */
 
+typedef struct s_dinning_info t_dinning_info;
+
 typedef struct s_philosopher
 {
 	int					id;
@@ -58,9 +60,10 @@ typedef struct s_philosopher
 	pthread_mutex_t		*left_side_fork;
 	pthread_mutex_t		*right_side_fork;
 	pthread_t			*thread;
+	t_dinning_info		*data;
 }	t_philo;
 
-typedef struct s_dinning_info
+struct s_dinning_info
 {
 	t_philo			*philos;
 	int				n_philos;
@@ -74,13 +77,15 @@ typedef struct s_dinning_info
 	pthread_mutex_t	print_death;
 	pthread_mutex_t	print_activity;
 	pthread_t		*threads;
-}	t_dinning_info;
+	bool			start;
+	u_int64_t		start_time;
+};
 
 /* ************************************************************************** */
 /*                              FUNCTIONS                                     */
 /* ************************************************************************** */
 
-u_int64_t	philo_time(void);
+u_int64_t	philo_time(t_dinning_info *data);
 void		*finite_routine(void *arg);
 void		*infinite_routine(void *arg);
 void		clean_program(t_dinning_info *data);
@@ -90,9 +95,12 @@ int			philos_eat(t_dinning_info *data, t_philo *philo);
 int			philos_sleep(t_dinning_info *data, t_philo *philo);
 int			init_data(t_dinning_info *data, int argc, char **argv);
 void		check_philo_death(t_dinning_info *data, t_philo *philo);
+u_int64_t	get_current_time_ms(void);
+
 
 //libft
 int			ft_isdigit(int c);
+int			ft_atoi(const char *str);
 int			is_not_numerical(const char *str);
 void		*ft_calloc(size_t num, size_t size);
 

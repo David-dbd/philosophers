@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 21:33:02 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 10:01:22 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 18:48:07 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	check_philo_death(t_dinning_info *data, t_philo *philo)
 	pthread_mutex_lock(&data->print_death);
 	u_int64_t	now;
 
-	now = philo_time();
+	now = philo_time(data);
 	if (now - philo->last_meal_time > data->time_to_die)
 	{
 		printf("%llu %d died\n", now, philo->id);

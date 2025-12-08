@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 10:00:06 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2025/12/08 19:00:28 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,20 +31,20 @@ static void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
 	if (msg == EAT)
 	{
 		pthread_mutex_lock(&data->print_activity);
-		philo->last_meal_time = philo_time();
+		philo->last_meal_time = philo_time(data);
 		printf("%llu %d is eating\n", philo->last_meal_time, philo->id);
 		pthread_mutex_unlock(&data->print_activity);
 	}
 	else if (msg == SLEEP)
 	{
 		pthread_mutex_lock(&data->print_activity);
-		printf("%llu %d is sleeping\n", philo_time(), philo->id);
+		printf("%llu %d is sleeping\n", philo_time(data), philo->id);
 		pthread_mutex_unlock(&data->print_activity);
 	}
 	else if (msg == THINK)
 	{
 		pthread_mutex_lock(&data->print_activity);
-		printf("%llu %d is thinking\n", philo_time(), philo->id);
+		printf("%llu %d is thinking\n", philo_time(data), philo->id);
 		pthread_mutex_unlock(&data->print_activity);
 	}
 }
@@ -77,9 +77,9 @@ int	philos_eat(t_dinning_info *data, t_philo *philo)
 	usleep(data->time_to_eat * 1000);
 	pthread_mutex_unlock(second);
 	pthread_mutex_unlock(first);
-	check_philo_death(data, philo);
-	if (check_philos_status(data) == DEAD)
-		return (DEAD);
+	//check_philo_death(data, philo);
+	if (data->philo_is_dead == TRUE)
+        return (DEAD);
 	return (SUCCESS);
 }
 
@@ -87,10 +87,10 @@ int	philos_sleep(t_dinning_info *data, t_philo *philo)
 {
 	print_msg(data, philo, SLEEP);
 	usleep(data->time_to_sleep * 1000);
-	check_philo_death(data, philo);
-	if (check_philos_status(data) == DEAD)
-		return (DEAD);
+	//check_philo_death(data, philo);
 	print_msg(data, philo, THINK);
+	if (data->philo_is_dead == TRUE)
+        return (DEAD);
 	return (SUCCESS);
 }
 
