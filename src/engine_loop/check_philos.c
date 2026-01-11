@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 21:33:02 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 18:48:07 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 03:39:53 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	check_philo_death(t_dinning_info *data, t_philo *philo)
 }
 
 /*
-	Fucntion to check if the status is dead
+	Fucntion to check if the status is dead SOBRAAAA!!!!
 */
 
 int	check_philos_status(t_dinning_info *data)

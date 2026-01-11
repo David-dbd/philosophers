@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 18:41:45 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 03:37:10 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # include <string.h>
 # include <stdbool.h>
 # include <sys/time.h>
+# include <limits.h>
 
 /* ************************************************************************** */
 /*                              MACROS                                        */
@@ -85,23 +86,28 @@ struct s_dinning_info
 /*                              FUNCTIONS                                     */
 /* ************************************************************************** */
 
+//data
+int		init_data(t_dinning_info *data, int argc, char **argv);
+int		check_times_and_meals(t_dinning_info *data);
+void	check_meals_arg(int argc, char **argv, t_dinning_info *data);
+
+//routines
 u_int64_t	philo_time(t_dinning_info *data);
 void		*finite_routine(void *arg);
 void		*infinite_routine(void *arg);
-void		clean_program(t_dinning_info *data);
+void		clean_program(t_dinning_info *data, int last_mutex_to_failed);
 int			choose_routine_type(t_dinning_info *data);
 int			check_philos_status(t_dinning_info *data);
 int			philos_eat(t_dinning_info *data, t_philo *philo);
 int			philos_sleep(t_dinning_info *data, t_philo *philo);
-int			init_data(t_dinning_info *data, int argc, char **argv);
 void		check_philo_death(t_dinning_info *data, t_philo *philo);
 u_int64_t	get_current_time_ms(void);
 
-
 //libft
-int			ft_isdigit(int c);
-int			ft_atoi(const char *str);
-int			is_not_numerical(const char *str);
-void		*ft_calloc(size_t num, size_t size);
+int				ft_isdigit(int c);
+int				ft_atoi(const char *str);
+int				is_not_numerical(const char *str);
+void			*ft_calloc(size_t num, size_t size);
+unsigned long	ft_strtoi(const char *str);
 
 #endif

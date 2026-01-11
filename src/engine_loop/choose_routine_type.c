@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 18:59:17 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 03:02:43 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	finite(t_dinning_info *data)
 		if (pthread_create(&data->threads[i], NULL, finite_routine,
 			&data->philos[i]))
 		{
-			clean_program(data);
+			clean_program(data, data->n_philos);
 			return (ERROR);
 		}
 		//printf("1.1.1\n");
@@ -42,7 +42,7 @@ static int	infinite(t_dinning_info *data)
 		if (pthread_create(&data->threads[i], NULL, infinite_routine,
 			&data->philos[i]))
 		{
-			clean_program(data);
+			clean_program(data, data->n_philos);
 			return (ERROR);
 		}
 		i++;
@@ -59,7 +59,7 @@ static int	wait_threads(t_dinning_info *data)
 	{
 		if (pthread_join(data->threads[i], NULL))
 		{
-			clean_program(data);
+			clean_program(data, data->n_philos);
 			return (ERROR);
 		}
 		i++;
@@ -74,8 +74,8 @@ static int	check_all_philos_death(t_dinning_info *data)
 	i = 0;
 	while (i < data->n_philos)
 	{
-        // 1. Comprobar la Muerte del Filósofo 'i'
-		check_philo_death(data, &data->philos[i]); 
+		// 1. Comprobar la Muerte del Filósofo 'i'
+		check_philo_death(data, &data->philos[i]);
 		if (data->philo_is_dead == TRUE)
 			return (DEAD);
 		i++;
@@ -109,7 +109,7 @@ int	choose_routine_type(t_dinning_info *data)
 	//usleep(100);
 	while (data->philo_is_dead == FALSE)
 	{
-		if (check_all_philos_death(data) == DEAD)
+		if (check_all_philos_death(data) == DEAD) //might be redundant since check_all_philos_death already sets the philo_is_dead = TRUE
 			break ;
 		usleep(100); // Pausa para evitar que el CPU se sature
 	}

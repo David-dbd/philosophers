@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:50:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 19:01:19 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 00:38:27 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ void	*finite_routine(void *arg)
 		if (philos_eat(data, philo) == DEAD)
 			break;
 		if (data->philo_is_dead == TRUE)
-            break ;
+			break ;
 		if (philos_sleep(data, philo) == DEAD)
 			break ;
 		if (data->philo_is_dead == TRUE)
-            break ;
+			break ;
 		//if (check_philos_status(data) == DEAD)
 		//	break ;
 		i++;
@@ -53,10 +53,10 @@ void	*infinite_routine(void *arg)
 			usleep(1000); // espera hasta que el main libere el inicio
 		philos_eat(data, philo);
 		if (data->philo_is_dead == TRUE)
-            break ;
+			break ;
 		philos_sleep(data, philo);
 		if (data->philo_is_dead == TRUE)
-            break ;
+			break ;
 		//if (check_philos_status(data) == DEAD)
 		//	break ;
 	}

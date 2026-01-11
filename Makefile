@@ -6,7 +6,7 @@
 #    By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/08 15:10:43 by davdiaz-          #+#    #+#              #
-#    Updated: 2025/12/08 15:36:51 by davdiaz-         ###   ########.fr        #
+#    Updated: 2026/01/10 19:26:48 by davdiaz-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,8 @@ RESET           = \033[0m
 
 SRCS = \
 src/main.c \
-src/data/init_data.c \
+src/data/init/init_general_data.c \
+src/data//init/init_meals.c \
 src/data/clean_program.c \
 src/utils/libft.c \
 src/engine_loop/choose_routine_type.c \

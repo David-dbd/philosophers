@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/07 19:25:38 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 03:38:37 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@ int	is_not_numerical(const char *str)
 
 	i = 0;
 	if (!str)
-		return (0);
+		return (1);
 	while (str[i] != '\0')
 	{
-		if (!ft_isdigit(str[i]))
+		if (!ft_isdigit(str[i]) && (i == 0 && str[i] == '+')) //solo aceptar signo + al inicio
 			return (1);
 		i++;
 	}
@@ -84,5 +84,28 @@ void	*ft_calloc(size_t num, size_t size)
 		i++;
 	}
 	return ((void *)ptr);
+}
+
+unsigned long	ft_strtoi(const char *str)
+{
+	int			i;
+	unsigned long	result; //I ue unsigned long to check if result > INT_MAX. I think if it was just int it would failed to check?
+
+	i = 0;
+	result = 0;
+	while ((str[i] >= 9 && str[i] <= 13) || (str[i] == ' '))
+		i++;
+	//if (str[i] == '-') is not gona have this because I'm already checking before
+	//	return ((int)ERROR);
+	if (str[i] == '+')
+		i++;
+	while (str[i] != '\0' && str[i] >= '0' && str[i] <= '9')
+	{
+		result = result * 10 + (str[i] - '0');
+		i++;
+	}
+	if (result > INT_MAX) //I'll stick with INT_MAX since the limit in the eval sheet is 200
+		return (0);
+	return (result);
 }
 

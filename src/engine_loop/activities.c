@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2025/12/08 19:00:28 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 01:09:13 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,10 @@ static void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
 	This will create an almost perfect cicle where we almost hit a deadlock,
 	except that the first philo will choose the fork[0] instead 
 	of the fork[n - 1] which is the greatest value. Therefore he'll break the
-	symetry, allowing the program to have flow
+	symetry, allowing the program to have flow.
+
+	We use first and second since we dont really know which one is what.
+	Eg. data->fork[?] = min(); data->fork[?] = max();
 */
 
 int	philos_eat(t_dinning_info *data, t_philo *philo)
@@ -79,7 +82,7 @@ int	philos_eat(t_dinning_info *data, t_philo *philo)
 	pthread_mutex_unlock(first);
 	//check_philo_death(data, philo);
 	if (data->philo_is_dead == TRUE)
-        return (DEAD);
+		return (DEAD);
 	return (SUCCESS);
 }
 
@@ -90,7 +93,6 @@ int	philos_sleep(t_dinning_info *data, t_philo *philo)
 	//check_philo_death(data, philo);
 	print_msg(data, philo, THINK);
 	if (data->philo_is_dead == TRUE)
-        return (DEAD);
+		return (DEAD);
 	return (SUCCESS);
 }
-
