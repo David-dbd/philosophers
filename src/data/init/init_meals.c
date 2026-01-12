@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/10 19:16:29 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/10 19:28:55 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 23:42:33 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	check_meals_arg(int argc, char **argv, t_dinning_info *data)
 {
 	if (argc == 6)
 	{
-		data->n_meals = ft_atoi(argv[5]);
+		data->n_meals = (int)ft_strtoi(argv[5]);
 		data->meals_arg = ACTIVE;
 	}
 	else
@@ -43,6 +43,7 @@ int	check_times_and_meals(t_dinning_info *data)
 			|| data->time_to_sleep < 100
 			|| (data->n_meals <= 0 && data->meals_arg == ACTIVE))
 	{
+		//printf("Error max \n");
 		clean_program(data, data->n_philos);
 		return (ERROR);
 	}

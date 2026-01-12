@@ -6,7 +6,7 @@
 #    By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/08 15:10:43 by davdiaz-          #+#    #+#              #
-#    Updated: 2026/01/10 19:26:48 by davdiaz-         ###   ########.fr        #
+#    Updated: 2026/01/12 00:29:56 by davdiaz-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,18 +24,18 @@ RED 			= \033[1;31m
 BLUE 			= \033[1;34m
 RESET           = \033[0m
 
-
 # Sources
 
 SRCS = \
 src/main.c \
 src/data/init/init_general_data.c \
-src/data//init/init_meals.c \
+src/data/init/init_meals.c \
 src/data/clean_program.c \
 src/utils/libft.c \
 src/engine_loop/choose_routine_type.c \
 src/engine_loop/routines.c \
 src/engine_loop/activities.c \
+src/engine_loop/print_activity.c \
 src/engine_loop/check_philos.c \
 src/engine_loop/philo_time.c
 
@@ -53,10 +53,14 @@ $(NAME): $(OBJS)
 	@$(CC) $(OBJS) -o $@
 	@echo "$(GREEN)Correctly Compiled$(RESET)"
 
+custom: all clean
+	@echo "$(BLUE)Build done and objects cleaned$(RESET)"
+
 obj/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(BLUE)Compiling... $<$(RESET)"
 	@$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
+	@clear
 
 -include $(DEPS)
 

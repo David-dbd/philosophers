@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 01:09:13 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/12 02:28:53 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,29 +26,18 @@ static pthread_mutex_t	*max(t_dinning_info *data, int left_id, int right_id)
 	return (&data->forks[right_id]);
 }
 
-static void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
+static void	one_philo(t_dinning_info *data, t_philo *philo)
 {
-	if (msg == EAT)
+	pthread_mutex_lock(philo->left_side_fork);
+	while (1)
 	{
-		pthread_mutex_lock(&data->print_activity);
-		philo->last_meal_time = philo_time(data);
-		printf("%llu %d is eating\n", philo->last_meal_time, philo->id);
-		pthread_mutex_unlock(&data->print_activity);
+		check_philo_death(data, philo);
+		if (data->philo_is_dead)
+			break ;
 	}
-	else if (msg == SLEEP)
-	{
-		pthread_mutex_lock(&data->print_activity);
-		printf("%llu %d is sleeping\n", philo_time(data), philo->id);
-		pthread_mutex_unlock(&data->print_activity);
-	}
-	else if (msg == THINK)
-	{
-		pthread_mutex_lock(&data->print_activity);
-		printf("%llu %d is thinking\n", philo_time(data), philo->id);
-		pthread_mutex_unlock(&data->print_activity);
-	}
+	pthread_mutex_unlock(philo->left_side_fork);
 }
-	
+
 /*
 	Function to emuate the eating time of the philos. Here we apply the general
 	rule: 
@@ -63,13 +52,18 @@ static void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
 	Eg. data->fork[?] = min(); data->fork[?] = max();
 */
 
-int	philos_eat(t_dinning_info *data, t_philo *philo)
+void	philos_eat(t_dinning_info *data, t_philo *philo)
 {
 	int				left_id;
 	int				right_id;
 	pthread_mutex_t	*first;
 	pthread_mutex_t	*second;
 
+	if (data->n_philos == 1)
+	{
+		one_philo(data, philo);
+		return ;
+	}
 	left_id = philo->id;
 	right_id = (philo->id + 1) % data->n_philos;
 	first = min(data, left_id, right_id);
@@ -80,19 +74,11 @@ int	philos_eat(t_dinning_info *data, t_philo *philo)
 	usleep(data->time_to_eat * 1000);
 	pthread_mutex_unlock(second);
 	pthread_mutex_unlock(first);
-	//check_philo_death(data, philo);
-	if (data->philo_is_dead == TRUE)
-		return (DEAD);
-	return (SUCCESS);
 }
 
-int	philos_sleep(t_dinning_info *data, t_philo *philo)
+void	philos_sleep(t_dinning_info *data, t_philo *philo)
 {
 	print_msg(data, philo, SLEEP);
 	usleep(data->time_to_sleep * 1000);
 	//check_philo_death(data, philo);
-	print_msg(data, philo, THINK);
-	if (data->philo_is_dead == TRUE)
-		return (DEAD);
-	return (SUCCESS);
-}
+	print_msg(data, philo, THINK);}

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 03:38:37 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/11 23:40:29 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	is_not_numerical(const char *str)
 		return (1);
 	while (str[i] != '\0')
 	{
-		if (!ft_isdigit(str[i]) && (i == 0 && str[i] == '+')) //solo aceptar signo + al inicio
+		if (!ft_isdigit(str[i]) && !(i == 0 && str[i] == '+')) //solo aceptar signo + al inicio
 			return (1);
 		i++;
 	}

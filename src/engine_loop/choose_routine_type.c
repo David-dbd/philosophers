@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 03:02:43 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/12 02:14:14 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,10 +74,10 @@ static int	check_all_philos_death(t_dinning_info *data)
 	i = 0;
 	while (i < data->n_philos)
 	{
-		// 1. Comprobar la Muerte del Filósofo 'i'
-		check_philo_death(data, &data->philos[i]);
 		if (data->philo_is_dead == TRUE)
 			return (DEAD);
+		check_philo_death(data, &data->philos[i]);
+		printf("It gets here \n");
 		i++;
 	}
 	return (SUCCESS);
@@ -103,10 +103,9 @@ int	choose_routine_type(t_dinning_info *data)
 		if (infinite(data) == ERROR)
 			return (ERROR);
 	}
+	usleep(100); //just in case. I´m giving some more time to The threads to set up.
 	data->start_time = get_current_time_ms();
 	data->start = TRUE;
-	//check_all_philos_death(data);
-	//usleep(100);
 	while (data->philo_is_dead == FALSE)
 	{
 		if (check_all_philos_death(data) == DEAD) //might be redundant since check_all_philos_death already sets the philo_is_dead = TRUE

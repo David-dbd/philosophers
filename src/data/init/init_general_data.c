@@ -6,11 +6,11 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 03:41:25 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/12 01:30:57 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/philo.h"
+#include "../../../includes/philo.h"
 
 /*
 	Function to create the arr of philos. Check that the amount is valid
@@ -22,7 +22,7 @@ static int	create_philos(t_dinning_info *data, char **argv)
 	int	i;
 
 	i = 0;
-	data->n_philos = ft_atoi(argv[1]);
+	data->n_philos = ft_strtoi(argv[1]); //the negative sign is already being hanlded in the main function
 	if (data->n_philos < MIN_PHILOS || data->n_philos > MAX_PHILOS)
 		return (ERROR);
 	data->philos = ft_calloc(data->n_philos, sizeof(t_philo));
@@ -32,7 +32,8 @@ static int	create_philos(t_dinning_info *data, char **argv)
 	{
 		data->philos[i].id = i;
 		data->philos[i].last_meal_time = 0;
-		data->philos[i].data = data; //why am i doing this?
+		data->philos[i].data = data;
+		data->philos[i].ready_to_eat = FALSE;
 		i++;
 	}
 	data->philo_is_dead = FALSE; //flag to know if a philo died
@@ -59,7 +60,7 @@ static int	create_forks_and_print(t_dinning_info *data)
 	}
 	while (i < data->n_philos)
 	{
-		if (pthread_mutex_init(&data->forks[i], NULL))
+		if (pthread_mutex_init(&data->forks[i], NULL)) //creo que no necesito el index.
 		{
 			clean_program(data, i);
 			return (ERROR);
@@ -114,7 +115,7 @@ static void	hand_out_forks(t_philo *philos, pthread_mutex_t *forks, int n_philo)
 int	init_data(t_dinning_info *data, int argc, char **argv)
 {
 	//printf("n_philos: %d\n", data->n_philos);
-	*data = (t_dinning_info){0};
+	//*data = (t_dinning_info){0};
 	if (create_philos(data, argv) == ERROR)
 		return (ERROR);
 	if (create_forks_and_print(data) == ERROR)

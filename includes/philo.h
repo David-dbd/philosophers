@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 03:37:10 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/12 02:29:31 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 
 //VALUES
 # define MAX_PHILOS							200
-# define MIN_PHILOS							2
+# define MIN_PHILOS							1
 
 //RETURNS
 # define ERROR								-1
@@ -42,6 +42,7 @@
 # define TRUE								1
 # define FALSE								0
 # define DEAD								1
+# define FORK								0
 # define EAT								1
 # define SLEEP								2
 # define THINK								3
@@ -57,6 +58,7 @@ typedef struct s_dinning_info t_dinning_info;
 typedef struct s_philosopher
 {
 	int					id;
+	bool				ready_to_eat;
 	u_int64_t			last_meal_time;
 	pthread_mutex_t		*left_side_fork;
 	pthread_mutex_t		*right_side_fork;
@@ -97,10 +99,10 @@ void		*finite_routine(void *arg);
 void		*infinite_routine(void *arg);
 void		clean_program(t_dinning_info *data, int last_mutex_to_failed);
 int			choose_routine_type(t_dinning_info *data);
-int			check_philos_status(t_dinning_info *data);
-int			philos_eat(t_dinning_info *data, t_philo *philo);
-int			philos_sleep(t_dinning_info *data, t_philo *philo);
+void		philos_eat(t_dinning_info *data, t_philo *philo);
+void		philos_sleep(t_dinning_info *data, t_philo *philo);
 void		check_philo_death(t_dinning_info *data, t_philo *philo);
+void		print_msg(t_dinning_info *data, t_philo *philo, int msg);
 u_int64_t	get_current_time_ms(void);
 
 //libft
