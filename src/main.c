@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:04:42 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 23:48:05 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/13 19:52:53 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	main(int argc, char **argv)
 	{
 		if (validate_args(argc, argv) == ERROR)
 			return (1);
-		printf("1\n");
+		//printf("1\n");
 		if (init_data(&data, argc, argv) == ERROR) //poner un clean dentro de cada funcion cuando haya un error
 			return (1);
 		//printf("2\n");

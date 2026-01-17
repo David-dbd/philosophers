@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/12 02:28:53 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/17 19:39:31 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ static pthread_mutex_t	*max(t_dinning_info *data, int left_id, int right_id)
 static void	one_philo(t_dinning_info *data, t_philo *philo)
 {
 	pthread_mutex_lock(philo->left_side_fork);
+	print_msg(data, philo, FORK);
 	while (1)
 	{
 		check_philo_death(data, philo);
@@ -60,18 +61,18 @@ void	philos_eat(t_dinning_info *data, t_philo *philo)
 	pthread_mutex_t	*second;
 
 	if (data->n_philos == 1)
-	{
-		one_philo(data, philo);
-		return ;
-	}
+		return (one_philo(data, philo));
 	left_id = philo->id;
 	right_id = (philo->id + 1) % data->n_philos;
 	first = min(data, left_id, right_id);
 	second = max(data, left_id, right_id);
 	pthread_mutex_lock(first);
+	print_msg(data, philo, FORK);
 	pthread_mutex_lock(second);
+	print_msg(data, philo, FORK);
 	print_msg(data, philo, EAT);
 	usleep(data->time_to_eat * 1000);
+	//philo->ready_to_eat = TRUE; //cada vez que se come tienen que tirar los forks
 	pthread_mutex_unlock(second);
 	pthread_mutex_unlock(first);
 }
@@ -81,4 +82,5 @@ void	philos_sleep(t_dinning_info *data, t_philo *philo)
 	print_msg(data, philo, SLEEP);
 	usleep(data->time_to_sleep * 1000);
 	//check_philo_death(data, philo);
-	print_msg(data, philo, THINK);}
+	print_msg(data, philo, THINK);
+}

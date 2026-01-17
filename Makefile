@@ -6,7 +6,7 @@
 #    By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/08 15:10:43 by davdiaz-          #+#    #+#              #
-#    Updated: 2026/01/12 00:29:56 by davdiaz-         ###   ########.fr        #
+#    Updated: 2026/01/13 19:51:26 by davdiaz-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,8 @@ src/engine_loop/routines.c \
 src/engine_loop/activities.c \
 src/engine_loop/print_activity.c \
 src/engine_loop/check_philos.c \
-src/engine_loop/philo_time.c
+src/engine_loop/philo_time.c \
+src/engine_loop/update_last_meal_time.c
 
 # Objectives
 
