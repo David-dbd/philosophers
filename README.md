@@ -9,3 +9,6 @@ TODO:
 * think of any extras you want
 * 4 310 200 100
 * Study the times inputs and how they work (logic)
+* Usleep
+* check the limit for philos
+* Check the way it exits when is finite
