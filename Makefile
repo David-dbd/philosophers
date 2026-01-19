@@ -6,17 +6,22 @@
 #    By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/08 15:10:43 by davdiaz-          #+#    #+#              #
-#    Updated: 2026/01/13 19:51:26 by davdiaz-         ###   ########.fr        #
+#    Updated: 2026/01/19 03:38:29 by davdiaz-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+# -=-=-=-=-    NAME -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-= #
+
 NAME = philo
+
+# -=-=-=-=-    FLAG -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-= #
+
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -Iincludes
 DEPFLAGS = -MMD -MP
 #SANITIZE = -fsanitize=address
 
-# Colors
+# -=-=-=-=-    COLOURS -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- #
 
 BOLD = \033[1m
 GREEN      		= \033[1;92m
@@ -24,7 +29,7 @@ RED 			= \033[1;31m
 BLUE 			= \033[1;34m
 RESET           = \033[0m
 
-# Sources
+# -=-=-=-=-    FILES -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- #
 
 SRCS = \
 src/main.c \
@@ -38,14 +43,13 @@ src/engine_loop/activities.c \
 src/engine_loop/print_activity.c \
 src/engine_loop/check_philos.c \
 src/engine_loop/philo_time.c \
-src/engine_loop/update_last_meal_time.c
 
-# Objectives
+# -=-=-=-=-    OBJECTIVES -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
 
 OBJS = $(SRCS:src/%.c=obj/%.o)
 DEPS = $(OBJS:.o=.d)
 
-# Main rules
+# -=-=-=-=-    TARGETS -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- #
 
 all: $(NAME)
 
@@ -64,6 +68,8 @@ obj/%.o: src/%.c
 	@clear
 
 -include $(DEPS)
+
+# -=-=-=-=-    CLEAN -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=#
 
 clean:
 	@rm -rf obj

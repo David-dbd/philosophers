@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:50:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/17 20:12:55 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 04:45:40 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,11 @@ void	*finite_routine(void *arg)
 	i = 0;
 	philo = (t_philo *)arg;
 	data = philo->data;
-	philo->last_meal_time = philo_time(data);
+	//philo->last_meal_time = philo_time(data);
 	while (i < data->n_meals)
 	{
 		while (!data->start)
 			usleep(100); // espera hasta que el main libere el inicio
-		if (!philo->ready_to_eat)
-		{
-			print_msg(data, philo, FORK);
-			philo->ready_to_eat = TRUE;
-		}
 		philos_eat(data, philo);
 		if (data->philo_is_dead == TRUE)
 			break ;
@@ -49,10 +44,11 @@ void	*infinite_routine(void *arg)
 
 	philo = (t_philo *)arg;
 	data = philo->data;
+	//philo->last_meal_time = philo_time(data);
 	while (1)
 	{
 		while (!data->start)
-			usleep(1000); // espera hasta que el main libere el inicio
+			usleep(100); // espera hasta que el main libere el inicio
 		philos_eat(data, philo);
 		if (data->philo_is_dead == TRUE)
 			break ;

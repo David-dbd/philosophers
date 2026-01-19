@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 00:28:38 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/13 19:47:24 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 04:29:35 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,10 @@ void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
 	}
 	if (msg == EAT)
 	{
-		pthread_mutex_lock(&data->print_activity);
+		pthread_mutex_lock(&philo->meal_lock);
 		philo->last_meal_time = philo_time(data);
-		//printf("%llu my new time\n", philo->last_meal_time);
+		pthread_mutex_unlock(&philo->meal_lock);
+		pthread_mutex_lock(&data->print_activity);
 		printf("%llu %d is eating\n", philo->last_meal_time, philo->id);
 		pthread_mutex_unlock(&data->print_activity);
 	}

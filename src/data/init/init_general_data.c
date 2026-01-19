@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/15 22:37:57 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 04:31:24 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ static int	create_philos(t_dinning_info *data, char **argv)
 		data->philos[i].last_meal_time = 0;
 		data->philos[i].data = data;
 		data->philos[i].ready_to_eat = FALSE;
+		pthread_mutex_init(&data->philos[i].meal_lock, NULL);
 		i++;
 	}
 	data->philo_is_dead = FALSE; //flag to know if a philo died

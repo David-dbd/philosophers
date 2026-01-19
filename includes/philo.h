@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/13 19:50:35 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 04:29:07 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ typedef struct s_philosopher
 	u_int64_t			last_meal_time;
 	pthread_mutex_t		*left_side_fork;
 	pthread_mutex_t		*right_side_fork;
+	pthread_mutex_t		meal_lock;
 	pthread_t			*thread;
 	t_dinning_info		*data;
 }	t_philo;
@@ -95,7 +96,6 @@ void	check_meals_arg(int argc, char **argv, t_dinning_info *data);
 
 //routines
 u_int64_t	philo_time(t_dinning_info *data);
-void	update_last_meal_time(t_dinning_info *data);
 void		*finite_routine(void *arg);
 void		*infinite_routine(void *arg);
 void		clean_program(t_dinning_info *data, int last_mutex_to_failed);
@@ -112,5 +112,4 @@ int				ft_atoi(const char *str);
 int				is_not_numerical(const char *str);
 void			*ft_calloc(size_t num, size_t size);
 unsigned long	ft_strtoi(const char *str);
-
 #endif

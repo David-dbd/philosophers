@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:37:48 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/06 21:42:01 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 04:31:54 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	clean_forks(t_dinning_info *data, int last_mutex_to_fail)
 	while (i < last_mutex_to_fail) //do i need to know what's the last mutex to fail?
 	{
 		pthread_mutex_destroy(&data->forks[i]);
+		pthread_mutex_destroy(&data->philos[i].meal_lock);
 		i++;
 	}
 	free (data->forks);

@@ -12,3 +12,11 @@ TODO:
 * Usleep
 * check the limit for philos
 * Check the way it exits when is finite
+* Why different mutex cannot protect?
+
+Problemas:
+
+- Tiempos relativos vs absolutos y coherencia del sistema
+- Sistema de EAT y SLEEP en tiempos con usleep
+- Flujo de salida con threads
+- 

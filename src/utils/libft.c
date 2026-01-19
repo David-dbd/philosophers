@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/17 23:03:37 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 02:35:35 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ unsigned long	ft_strtoi(const char *str)
 		return (0);
 	return (result);
 }
-
+/*
 void	ph_usleep(time_t time)
 {
 	time_t	start;
@@ -116,4 +116,4 @@ void	ph_usleep(time_t time)
 	start = get_current_time_ms() + time;
 	while (get_current_time_ms() < start)
 		usleep(100);
-}
+}*/
