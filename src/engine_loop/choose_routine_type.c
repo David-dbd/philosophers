@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/19 04:39:31 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/21 20:44:24 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,19 @@ static int	wait_threads(t_dinning_info *data)
 	return (SUCCESS);
 }
 
-static int	check_all_philos_death(t_dinning_info *data)
+static int	check_all_philos_state(t_dinning_info *data)
 {
 	int	i;
 
 	i = 0;
 	while (i < data->n_philos)
 	{
-		if (data->philo_is_dead == TRUE)
+		if (data->meals_arg == ACTIVE)
+		{
+			if (are_they_full(data))
+				return (FULL);
+		}
+		if (is_it_dead(data))
 			return (DEAD);
 		check_philo_death(data, &data->philos[i]);
 		i++;
@@ -84,19 +89,16 @@ static int	check_all_philos_death(t_dinning_info *data)
 	Se verifica si la rutina es infinita o si es finita. En cada caso se
 	usa pthread_create(); para asignar los threads creados en init_data a la
 	rutina deseada.
+	get_current_time_ms(); goes first so that when the threads are create it and
+	they try to set last_meal_time they can get a relative time to start_time
+	and not the aboslute time of the system's clock
 */
 
 int	choose_routine_type(t_dinning_info *data)
 {
-	int i;
+	int	philo_state;
 
-	i = 0;
-	data->start_time = get_current_time_ms();
-	while (i < data->n_philos)
-	{
-		data->philos[i].last_meal_time = 0; // Todos empiezan en 0
-		i++;
-	}
+	philo_state = 0;
 	if (data->meals_arg == ACTIVE)
 	{
 		if (finite(data) == ERROR)
@@ -107,11 +109,12 @@ int	choose_routine_type(t_dinning_info *data)
 		if (infinite(data) == ERROR)
 			return (ERROR);
 	}
+	data->start_time = get_current_time_ms();
 	data->start = TRUE;
-	while (data->philo_is_dead == FALSE)
+	while (is_it_dead(data) == FALSE)
 	{
-		//usleep(100);
-		if (check_all_philos_death(data) == DEAD) //might be redundant since check_all_philos_death already sets the philo_is_dead = TRUE
+		philo_state = check_all_philos_state(data);
+		if (philo_state == DEAD || philo_state == FULL) //might be redundant since check_all_philos_death already sets the philo_is_dead = TRUE
 			break ;
 		usleep(100); // Pausa para evitar que el CPU se sature
 	}

@@ -19,4 +19,4 @@ Problemas:
 - Tiempos relativos vs absolutos y coherencia del sistema
 - Sistema de EAT y SLEEP en tiempos con usleep
 - Flujo de salida con threads
-- 
+- 311 493 5890 dylan

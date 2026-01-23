@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/19 04:31:24 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/21 19:01:22 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,10 @@ static int	create_philos(t_dinning_info *data, char **argv)
 		data->philos[i].id = i;
 		data->philos[i].last_meal_time = 0;
 		data->philos[i].data = data;
+		data->philos[i].meals_eaten_count = 0;
 		data->philos[i].ready_to_eat = FALSE;
-		pthread_mutex_init(&data->philos[i].meal_lock, NULL);
+		if (pthread_mutex_init(&data->philos[i].meal_lock, NULL))
+			return (clean_program(data, i), ERROR);
 		i++;
 	}
 	data->philo_is_dead = FALSE; //flag to know if a philo died
@@ -68,8 +70,8 @@ static int	create_forks_and_print(t_dinning_info *data)
 		}
 		i++;
 	}
-	if (pthread_mutex_init(&data->print_death, NULL)
-			|| pthread_mutex_init(&data->print_activity, NULL)) //mutex para el print
+	if (pthread_mutex_init(&data->print_lock, NULL)
+		|| pthread_mutex_init(&data->dead_lock, NULL))
 	{
 		clean_program(data, data->n_philos); //todos los forks se crearon correctamentamente
 		return (ERROR);
@@ -115,7 +117,6 @@ static void	hand_out_forks(t_philo *philos, pthread_mutex_t *forks, int n_philo)
 
 int	init_data(t_dinning_info *data, int argc, char **argv)
 {
-	//printf("n_philos: %d\n", data->n_philos);
 	//*data = (t_dinning_info){0};
 	if (create_philos(data, argv) == ERROR)
 		return (ERROR);
@@ -123,12 +124,9 @@ int	init_data(t_dinning_info *data, int argc, char **argv)
 		return (ERROR);
 	if (create_threads(data) == ERROR)
 		return (ERROR);
-	data->time_to_die = (u_int64_t)ft_strtoi(argv[2]);//cambiar atoi por strtoul -> INT_MIX ->INT _MAX
-	//printf("time_to_dia: %llu\n", data->time_to_die);
-	data->time_to_eat = (u_int64_t)ft_strtoi(argv[3]);//cambiar atoi por strtoul
-	//printf("time_to_eat: %llu\n", data->time_to_eat);
-	data->time_to_sleep = (u_int64_t)ft_strtoi(argv[4]);//cambiar atoi por strtoul
-	//printf("time_to_sleep: %llu\n", data->time_to_sleep);
+	data->time_to_die = (u_int64_t)ft_strtoi(argv[2]);
+	data->time_to_eat = (u_int64_t)ft_strtoi(argv[3]);
+	data->time_to_sleep = (u_int64_t)ft_strtoi(argv[4]);
 	check_meals_arg(argc, argv, data);
 	if (check_times_and_meals(data) == ERROR)
 		return (ERROR);

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:37:48 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/19 04:31:54 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/20 21:43:26 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ static void	clean_forks(t_dinning_info *data, int last_mutex_to_fail)
 		i++;
 	}
 	free (data->forks);
-	pthread_mutex_destroy(&data->print_death);
-	pthread_mutex_destroy(&data->print_activity);
+	pthread_mutex_destroy(&data->print_lock);
+	pthread_mutex_destroy(&data->dead_lock);
 }
 
 void	clean_program(t_dinning_info *data, int last_mutex_to_failed)

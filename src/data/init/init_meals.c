@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/10 19:16:29 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/11 23:42:33 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/19 21:25:01 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,14 @@ void	check_meals_arg(int argc, char **argv, t_dinning_info *data)
 
 /*
 	Function to check if the times and meals given are valid.
-	If not we clean the memeory
+	If not we clean the memory
 */
 
 int	check_times_and_meals(t_dinning_info *data)
 {
-	if (data->time_to_die < 100 || data->time_to_eat < 100
-			|| data->time_to_sleep < 100
-			|| (data->n_meals <= 0 && data->meals_arg == ACTIVE))
+	if (data->time_to_die == 0 || data->time_to_eat == 0
+			|| data->time_to_sleep == 0
+			|| (data->n_meals == 0 && data->meals_arg == ACTIVE))
 	{
 		//printf("Error max \n");
 		clean_program(data, data->n_philos);

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/19 02:35:35 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/21 18:05:41 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,32 +39,6 @@ int	is_not_numerical(const char *str)
 	return (0);
 }
 
-int	ft_atoi(const char *str)
-{
-	int	i;
-	int	sign;
-	int	result;
-
-	i = 0;
-	result = 0;
-	sign = 1;
-	while ((str[i] >= 9 && str[i] <= 13) || (str[i] == ' '))
-		i++;
-	if (str[i] == '-')
-	{
-		sign = -1;
-		i++;
-	}
-	else if (str[i] == '+')
-		i++;
-	while (str[i] != '\0' && str[i] >= '0' && str[i] <= '9')
-	{
-		result = result * 10 + (str[i] - '0');
-		i++;
-	}
-	return (sign * result);
-}
-
 void	*ft_calloc(size_t num, size_t size)
 {
 	unsigned char	*ptr;
@@ -76,7 +50,7 @@ void	*ft_calloc(size_t num, size_t size)
 		return ((void *)malloc(0));
 	total_size = num * size;
 	ptr = (unsigned char *)malloc(total_size);
-	if (ptr == NULL)
+	if (!ptr)
 		return (NULL);
 	while (i < total_size)
 	{
@@ -108,12 +82,3 @@ unsigned long	ft_strtoi(const char *str)
 		return (0);
 	return (result);
 }
-/*
-void	ph_usleep(time_t time)
-{
-	time_t	start;
-
-	start = get_current_time_ms() + time;
-	while (get_current_time_ms() < start)
-		usleep(100);
-}*/
