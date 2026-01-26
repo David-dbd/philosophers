@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/10 19:16:29 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:17:53 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:43:57 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ int	check_times_and_meals(t_dinning_info *data)
 			|| data->time_to_sleep == 0
 			|| (data->n_meals == 0 && data->meals_arg == ACTIVE))
 	{
-		//printf("Error max \n");
 		clean_program(data, data->n_philos, 2);
 		return (ERROR);
 	}

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:15:35 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:43:48 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static int	create_forks_and_print(t_dinning_info *data)
 	}
 	while (i < data->n_philos)
 	{
-		if (pthread_mutex_init(&data->forks[i], NULL)) //creo que no necesito el index.
+		if (pthread_mutex_init(&data->forks[i], NULL))
 		{
 			clean_program(data, i, FALSE);
 			return (ERROR);

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 18:05:41 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:47:53 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,6 @@ unsigned long	ft_strtoi(const char *str)
 	result = 0;
 	while ((str[i] >= 9 && str[i] <= 13) || (str[i] == ' '))
 		i++;
-	//if (str[i] == '-') is not gona have this because I'm already checking before
-	//	return ((int)ERROR);
 	if (str[i] == '+')
 		i++;
 	while (str[i] != '\0' && str[i] >= '0' && str[i] <= '9')
