@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 19:01:22 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:15:35 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static int	create_philos(t_dinning_info *data, char **argv)
 		data->philos[i].meals_eaten_count = 0;
 		data->philos[i].ready_to_eat = FALSE;
 		if (pthread_mutex_init(&data->philos[i].meal_lock, NULL))
-			return (clean_program(data, i), ERROR);
+			return (clean_program(data, i, FALSE), ERROR);
 		i++;
 	}
 	data->philo_is_dead = FALSE; //flag to know if a philo died
@@ -58,24 +58,22 @@ static int	create_forks_and_print(t_dinning_info *data)
 	data->forks = ft_calloc(data->n_philos, sizeof(pthread_mutex_t));
 	if (!data->forks)
 	{
-		clean_program(data, 0);
+		clean_program(data, 0, FALSE);
 		return (ERROR);
 	}
 	while (i < data->n_philos)
 	{
 		if (pthread_mutex_init(&data->forks[i], NULL)) //creo que no necesito el index.
 		{
-			clean_program(data, i);
+			clean_program(data, i, FALSE);
 			return (ERROR);
 		}
 		i++;
 	}
-	if (pthread_mutex_init(&data->print_lock, NULL)
-		|| pthread_mutex_init(&data->dead_lock, NULL))
-	{
-		clean_program(data, data->n_philos); //todos los forks se crearon correctamentamente
-		return (ERROR);
-	}
+	if (pthread_mutex_init(&data->print_lock, NULL))
+		return (clean_program(data, data->n_philos, 1), ERROR);
+	if (pthread_mutex_init(&data->dead_lock, NULL))
+		return (clean_program(data, data->n_philos, 2), ERROR);
 	return (0);
 }
 
@@ -87,7 +85,7 @@ static int	create_threads(t_dinning_info *data)
 	data->threads = ft_calloc(data->n_philos, sizeof(pthread_t));
 	if (!data->threads)
 	{
-		clean_program(data, data->n_philos);
+		clean_program(data, data->n_philos, 2);
 		return (ERROR);
 	}
 	while (i < data->n_philos)
@@ -117,7 +115,6 @@ static void	hand_out_forks(t_philo *philos, pthread_mutex_t *forks, int n_philo)
 
 int	init_data(t_dinning_info *data, int argc, char **argv)
 {
-	//*data = (t_dinning_info){0};
 	if (create_philos(data, argv) == ERROR)
 		return (ERROR);
 	if (create_forks_and_print(data) == ERROR)

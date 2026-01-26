@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 23:05:37 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:14:38 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	check_meals_arg(int argc, char **argv, t_dinning_info *data);
 u_int64_t	philo_time(t_dinning_info *data);
 void		*finite_routine(void *arg);
 void		*infinite_routine(void *arg);
-void		clean_program(t_dinning_info *data, int last_mutex_to_failed);
+void		clean_program(t_dinning_info *dat, int last_mutex_to_failed, int g);
 int			choose_routine_type(t_dinning_info *data);
 void		philos_eat(t_dinning_info *data, t_philo *philo);
 void		philos_sleep(t_dinning_info *data, t_philo *philo);
