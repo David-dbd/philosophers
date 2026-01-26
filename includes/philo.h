@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:36:49 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:14:38 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 20:11:33 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ typedef struct s_philosopher
 {
 	int					id;
 	int					meals_eaten_count;
-	bool				ready_to_eat;
 	u_int64_t			last_meal_time;
 	pthread_mutex_t		*left_side_fork;
 	pthread_mutex_t		*right_side_fork;

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:43:48 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 20:11:30 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ static int	create_philos(t_dinning_info *data, char **argv)
 		data->philos[i].last_meal_time = 0;
 		data->philos[i].data = data;
 		data->philos[i].meals_eaten_count = 0;
-		data->philos[i].ready_to_eat = FALSE;
 		if (pthread_mutex_init(&data->philos[i].meal_lock, NULL))
 			return (clean_program(data, i, FALSE), ERROR);
 		i++;
