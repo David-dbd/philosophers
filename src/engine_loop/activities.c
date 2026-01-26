@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 23:32:21 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/01/26 19:33:08 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,10 +86,12 @@ void	philos_eat(t_dinning_info *data, t_philo *philo)
 	check_if_print_msg(data, philo, FORK);
 	check_if_print_msg(data, philo, EAT);
 	activity_time(philo, EAT);
-	pthread_mutex_lock(&philo->meal_lock);
 	if (!is_it_dead(data))
+	{
+		pthread_mutex_lock(&philo->meal_lock);
 		philo->meals_eaten_count++;
-	pthread_mutex_unlock(&philo->meal_lock);
+		pthread_mutex_unlock(&philo->meal_lock);
+	}
 	pthread_mutex_unlock(second);
 	pthread_mutex_unlock(first);
 }
