@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/10 19:16:29 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:43:57 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/18 18:26:16 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,10 @@ void	check_meals_arg(int argc, char **argv, t_dinning_info *data)
 int	check_times_and_meals(t_dinning_info *data)
 {
 	if (data->time_to_die == 0 || data->time_to_eat == 0
-			|| data->time_to_sleep == 0
-			|| (data->n_meals == 0 && data->meals_arg == ACTIVE))
+		|| data->time_to_sleep == 0
+		|| (data->n_meals == 0 && data->meals_arg == ACTIVE))
 	{
-		clean_program(data, data->n_philos, 2);
+		clean_program(data, data->n_philos, data->n_philos, 2);
 		return (ERROR);
 	}
 	return (0);

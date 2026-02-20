@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:50:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 20:40:10 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/18 17:28:23 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ static void	wait_for_start(t_dinning_info *data, t_philo *philo)
 
 void	*finite_routine(void *arg)
 {
-	t_philo	*philo;
+	t_philo			*philo;
 	t_dinning_info	*data;
-	int	i;
+	int				i;
 
 	i = 0;
 	philo = (t_philo *)arg;
@@ -48,7 +48,7 @@ void	*finite_routine(void *arg)
 
 void	*infinite_routine(void *arg)
 {
-	t_philo	*philo;
+	t_philo			*philo;
 	t_dinning_info	*data;
 
 	philo = (t_philo *)arg;

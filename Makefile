@@ -6,7 +6,7 @@
 #    By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/08 15:10:43 by davdiaz-          #+#    #+#              #
-#    Updated: 2026/01/21 23:56:11 by davdiaz-         ###   ########.fr        #
+#    Updated: 2026/02/20 15:16:55 by davdiaz-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ NAME = philo
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -Iincludes
 DEPFLAGS = -MMD -MP
-#SANITIZE = -fsanitize=address
+SANITIZE = -fsanitize=address
 
 # -=-=-=-=-    COLOURS -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- #
 
@@ -57,17 +57,13 @@ all: $(NAME)
 
 $(NAME): $(OBJS)
 	@echo "Linking $@"
-	@$(CC) $(OBJS) -o $@
+	@$(CC) $(CFLAGS) $(DEPFLAGS) $(SANITIZE) $(OBJS) -o $(NAME)
 	@echo "$(GREEN)Correctly Compiled$(RESET)"
-
-custom: all clean
-	@echo "$(BLUE)Build done and objects cleaned$(RESET)"
 
 obj/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(BLUE)Compiling... $<$(RESET)"
 	@$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
-	@clear
 
 -include $(DEPS)
 
@@ -82,8 +78,5 @@ fclean: clean
 	@echo "$(RED)Exectuable removed$(RESET)"
 
 re: fclean all
-
-debug: CFLAGS += -D DEBUG_MODE
-debug: re custom
 
 .PHONY: all clean fclean re debug
