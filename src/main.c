@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 16:04:42 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:48:27 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/18 18:32:40 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static int	validate_args(int argc, char **argv)
 		return (ERROR);
 	while (i < argc - 1)
 	{
-		if (is_not_numerical(argv[i + 1])) //si contienen letras
+		if (is_not_numerical(argv[i + 1]))
 			return (ERROR);
 		i++;
 	}
@@ -50,5 +50,6 @@ int	main(int argc, char **argv)
 		return (1);
 	if (choose_routine_type(&data) == ERROR)
 		return (1);
+	clean_program(&data, data.n_philos, data.n_philos, 2);
 	return (0);
 }

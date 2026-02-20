@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/12 00:28:38 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/21 23:18:38 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/20 14:52:36 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,26 +38,26 @@ void	print_msg(t_dinning_info *data, t_philo *philo, int msg)
 	if (msg == FORK)
 	{
 		pthread_mutex_lock(&data->print_lock);
-		printf("%llu %d has taken a fork\n", philo_time(data), philo->id);
+		printf("%lu %d has taken a fork\n", philo_time(data), philo->id);
 		pthread_mutex_unlock(&data->print_lock);
 	}
 	if (msg == EAT)
 	{
 		update_last_meal_time(data, philo);
 		pthread_mutex_lock(&data->print_lock);
-		printf("%llu %d is eating\n", philo->last_meal_time, philo->id);
+		printf("%lu %d is eating\n", philo->last_meal_time, philo->id);
 		pthread_mutex_unlock(&data->print_lock);
 	}
 	else if (msg == SLEEP)
 	{
 		pthread_mutex_lock(&data->print_lock);
-		printf("%llu %d is sleeping\n", philo_time(data), philo->id);
+		printf("%lu %d is sleeping\n", philo_time(data), philo->id);
 		pthread_mutex_unlock(&data->print_lock);
 	}
 	else if (msg == THINK)
 	{
 		pthread_mutex_lock(&data->print_lock);
-		printf("%llu %d is thinking\n", philo_time(data), philo->id);
+		printf("%lu %d is thinking\n", philo_time(data), philo->id);
 		pthread_mutex_unlock(&data->print_lock);
 	}
 }

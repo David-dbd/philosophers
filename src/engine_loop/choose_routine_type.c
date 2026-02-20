@@ -6,13 +6,13 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:47:04 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/20 14:51:18 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
 
-static int	finite(t_dinning_info *data)
+static int	my_finite(t_dinning_info *data)
 {
 	int	i;
 
@@ -20,9 +20,9 @@ static int	finite(t_dinning_info *data)
 	while (i < data->n_philos)
 	{
 		if (pthread_create(&data->threads[i], NULL, finite_routine,
-			&data->philos[i]))
+				&data->philos[i]))
 		{
-			clean_program(data, data->n_philos, 2);
+			clean_program(data, data->n_philos, data->n_philos, 2);
 			return (ERROR);
 		}
 		i++;
@@ -30,7 +30,7 @@ static int	finite(t_dinning_info *data)
 	return (SUCCESS);
 }
 
-static int	infinite(t_dinning_info *data)
+static int	my_infinite(t_dinning_info *data)
 {
 	int	i;
 
@@ -38,9 +38,9 @@ static int	infinite(t_dinning_info *data)
 	while (i < data->n_philos)
 	{
 		if (pthread_create(&data->threads[i], NULL, infinite_routine,
-			&data->philos[i]))
+				&data->philos[i]))
 		{
-			clean_program(data, data->n_philos, 2);
+			clean_program(data, data->n_philos, data->n_philos, 2);
 			return (ERROR);
 		}
 		i++;
@@ -63,7 +63,7 @@ static int	wait_threads(t_dinning_info *data)
 	}
 	if (system_error == ERROR)
 	{
-		clean_program(data, data->n_philos, 2);
+		clean_program(data, data->n_philos, data->n_philos, 2);
 		return (ERROR);
 	}
 	return (SUCCESS);
@@ -105,24 +105,24 @@ int	choose_routine_type(t_dinning_info *data)
 	philo_state = 0;
 	if (data->meals_arg == ACTIVE)
 	{
-		if (finite(data) == ERROR)
+		if (my_finite(data) == ERROR)
 			return (ERROR);
 	}
 	else if (data->meals_arg == NOT_ACTIVE)
-	{	
-		if (infinite(data) == ERROR)
+	{
+		if (my_infinite(data) == ERROR)
 			return (ERROR);
 	}
 	data->start_time = get_current_time_ms();
 	data->start = TRUE;
-	while (is_it_dead(data) == FALSE)
+	while (data->start && is_it_dead(data) == FALSE)
 	{
 		philo_state = check_all_philos_state(data);
 		if (philo_state == DEAD || philo_state == FULL)
 			break ;
-		usleep(100); // Pausa para evitar que el CPU se sature porque sino este loop monopoliza el procesador
+		usleep(100);
 	}
-	if (wait_threads(data) == ERROR)//bloquea el hilo principal para que espere a que los threads terminen su tarea
+	if (wait_threads(data) == ERROR)
 		return (ERROR);
 	return (SUCCESS);
 }

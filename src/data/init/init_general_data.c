@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:18:44 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 20:11:30 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/18 18:27:10 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	create_philos(t_dinning_info *data, char **argv)
 	int	i;
 
 	i = 0;
-	data->n_philos = ft_strtoi(argv[1]); //the negative sign is already being hanlded in the main function
+	data->n_philos = ft_strtoi(argv[1]);
 	if (data->n_philos < MIN_PHILOS || data->n_philos > MAX_PHILOS)
 		return (ERROR);
 	data->philos = ft_calloc(data->n_philos, sizeof(t_philo));
@@ -35,11 +35,11 @@ static int	create_philos(t_dinning_info *data, char **argv)
 		data->philos[i].data = data;
 		data->philos[i].meals_eaten_count = 0;
 		if (pthread_mutex_init(&data->philos[i].meal_lock, NULL))
-			return (clean_program(data, i, FALSE), ERROR);
+			return (clean_program(data, i, 0, 0), ERROR);
 		i++;
 	}
-	data->philo_is_dead = FALSE; //flag to know if a philo died
-	data->start = FALSE; //flag to start thread execution
+	data->philo_is_dead = FALSE;
+	data->start = FALSE;
 	data->start_time = 0;
 	return (0);
 }
@@ -57,22 +57,22 @@ static int	create_forks_and_print(t_dinning_info *data)
 	data->forks = ft_calloc(data->n_philos, sizeof(pthread_mutex_t));
 	if (!data->forks)
 	{
-		clean_program(data, 0, FALSE);
+		clean_program(data, data->n_philos, i, 0);
 		return (ERROR);
 	}
 	while (i < data->n_philos)
 	{
 		if (pthread_mutex_init(&data->forks[i], NULL))
 		{
-			clean_program(data, i, FALSE);
+			clean_program(data, data->n_philos, i, 0);
 			return (ERROR);
 		}
 		i++;
 	}
 	if (pthread_mutex_init(&data->print_lock, NULL))
-		return (clean_program(data, data->n_philos, 1), ERROR);
+		return (clean_program(data, data->n_philos, i, 1), ERROR);
 	if (pthread_mutex_init(&data->dead_lock, NULL))
-		return (clean_program(data, data->n_philos, 2), ERROR);
+		return (clean_program(data, data->n_philos, i, 2), ERROR);
 	return (0);
 }
 
@@ -84,7 +84,7 @@ static int	create_threads(t_dinning_info *data)
 	data->threads = ft_calloc(data->n_philos, sizeof(pthread_t));
 	if (!data->threads)
 	{
-		clean_program(data, data->n_philos, 2);
+		clean_program(data, data->n_philos, data->n_philos, 2);
 		return (ERROR);
 	}
 	while (i < data->n_philos)
@@ -103,7 +103,7 @@ static void	hand_out_forks(t_philo *philos, pthread_mutex_t *forks, int n_philo)
 	while (i < n_philo)
 	{
 		philos[i].left_side_fork = &forks[i];
-		philos[i].right_side_fork = &forks[(i + 1) % n_philo]; //para que el ultimo fork vuelva a 0, es decir, circular
+		philos[i].right_side_fork = &forks[(i + 1) % n_philo];
 		i++;
 	}
 }
@@ -120,9 +120,9 @@ int	init_data(t_dinning_info *data, int argc, char **argv)
 		return (ERROR);
 	if (create_threads(data) == ERROR)
 		return (ERROR);
-	data->time_to_die = (u_int64_t)ft_strtoi(argv[2]);
-	data->time_to_eat = (u_int64_t)ft_strtoi(argv[3]);
-	data->time_to_sleep = (u_int64_t)ft_strtoi(argv[4]);
+	data->time_to_die = (uint64_t)ft_strtoi(argv[2]);
+	data->time_to_eat = (uint64_t)ft_strtoi(argv[3]);
+	data->time_to_sleep = (uint64_t)ft_strtoi(argv[4]);
 	check_meals_arg(argc, argv, data);
 	if (check_times_and_meals(data) == ERROR)
 		return (ERROR);

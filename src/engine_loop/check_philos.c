@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 21:33:02 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:41:52 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/20 15:02:51 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@
 
 void	check_philo_death(t_dinning_info *data, t_philo *philo)
 {
-	u_int64_t	now;
-	u_int64_t time_since_meal;
-	
+	uint64_t	now;
+	uint64_t	time_since_meal;
+
 	if (is_it_dead(data))
 		return ;
 	pthread_mutex_lock(&philo->meal_lock);
@@ -42,13 +42,9 @@ void	check_philo_death(t_dinning_info *data, t_philo *philo)
 	if (time_since_meal > data->time_to_die)
 	{
 		pthread_mutex_lock(&data->print_lock);
-		printf("%llu %d died\n", now, philo->id);
+		printf("%lu %d died\n", now, philo->id);
 		pthread_mutex_unlock(&data->print_lock);
 		set_dead(data);
-		#ifdef DEBUG_MODE
-		printf("DEBUG KILL: Time:%llu | LastMeal:%llu | Diff:%llu | Limit:%llu\n", 
-			now, philo->last_meal_time, time_since_meal, data->time_to_die);
-		#endif
 	}
 	pthread_mutex_unlock(&philo->meal_lock);
 }

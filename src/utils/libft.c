@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 17:15:13 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:47:53 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/18 16:28:58 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	is_not_numerical(const char *str)
 		return (1);
 	while (str[i] != '\0')
 	{
-		if (!ft_isdigit(str[i]) && !(i == 0 && str[i] == '+')) //solo aceptar signo + al inicio
+		if (!ft_isdigit(str[i]) && !(i == 0 && str[i] == '+'))
 			return (1);
 		i++;
 	}
@@ -62,8 +62,8 @@ void	*ft_calloc(size_t num, size_t size)
 
 unsigned long	ft_strtoi(const char *str)
 {
-	int			i;
-	unsigned long	result; //I ue unsigned long to check if result > INT_MAX. I think if it was just int it would failed to check?
+	int				i;
+	unsigned long	result;
 
 	i = 0;
 	result = 0;
@@ -76,7 +76,7 @@ unsigned long	ft_strtoi(const char *str)
 		result = result * 10 + (str[i] - '0');
 		i++;
 	}
-	if (result > INT_MAX) //I'll stick with INT_MAX since the limit in the eval sheet is 200
+	if (result > INT_MAX)
 		return (0);
 	return (result);
 }

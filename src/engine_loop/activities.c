@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:59:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/01/26 19:33:08 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/20 14:29:35 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static pthread_mutex_t	*max(t_dinning_info *data, int left_id, int right_id)
 
 static void	activity_time(t_philo *philo, int activity)
 {
-	u_int64_t	limit;
+	uint64_t	limit;
 
 	limit = 0;
 	if (is_it_dead(philo->data))
@@ -103,9 +103,7 @@ void	philos_sleep(t_dinning_info *data, t_philo *philo)
 	check_if_print_msg(data, philo, THINK);
 	if (data->n_philos % 2 != 0)
 	{
-		// Si el tiempo de comer es mayor o igual al de dormir, el sistema se satura.
-		// Hacemos que el filósofo espere un poquito antes de volver a intentar comer.
 		if (data->time_to_eat >= data->time_to_sleep)
-		usleep(1000); // 1ms de cortesía para no acaparar los tenedores
+			usleep(1000);
 	}
 }
