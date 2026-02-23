@@ -6,15 +6,28 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 17:50:39 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/02/18 17:28:23 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/23 17:28:37 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
 
+static int check_fix(t_dinning_info *data, t_philo *philo)
+{
+	int flag;
+
+	flag = FALSE;
+	pthread_mutex_lock(philo->start_lock);
+	if (data->start)
+		flag = TRUE;
+	pthread_mutex_unlock(philo->start_lock);
+	return (flag);
+}
+
 static void	wait_for_start(t_dinning_info *data, t_philo *philo)
 {
-	while (!data->start)
+	usleep(8000);
+	while (!check_fix(data, philo))
 		usleep(100);
 	pthread_mutex_lock(&philo->meal_lock);
 	philo->last_meal_time = philo_time(data);

@@ -6,7 +6,7 @@
 /*   By: davdiaz- <davdiaz-@student.42barcelona.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 19:27:17 by davdiaz-          #+#    #+#             */
-/*   Updated: 2026/02/20 14:51:18 by davdiaz-         ###   ########.fr       */
+/*   Updated: 2026/02/23 17:25:57 by davdiaz-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,8 @@ static int	check_all_philos_state(t_dinning_info *data)
 	and not the aboslute time of the system's clock
 */
 
+
+
 int	choose_routine_type(t_dinning_info *data)
 {
 	int	philo_state;
@@ -114,7 +116,9 @@ int	choose_routine_type(t_dinning_info *data)
 			return (ERROR);
 	}
 	data->start_time = get_current_time_ms();
+	pthread_mutex_lock(&data->start_lock);
 	data->start = TRUE;
+	pthread_mutex_lock(&data->start_lock);
 	while (data->start && is_it_dead(data) == FALSE)
 	{
 		philo_state = check_all_philos_state(data);
